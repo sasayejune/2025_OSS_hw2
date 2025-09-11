@@ -1,140 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" type="text/css" href="form1_css.html">
+  <meta charset="UTF-8">
+  <title>form1.html - Discord Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #36393f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
 
-    <style>
-        body {
-            background-color: rgb(45, 135, 101);
-        }
+    .signup-form {
+      background-color: #2f3136;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
 
-        input[type="text"] {
-            color: rgb(66, 122, 10);
-            width: 50%;
-            margin: 5px 0;
-            border: 2px solid;
-            border-radius: 5px;
-        }
+    .signup-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #7289da;
+    }
 
-        input[type="radio"] {
-            margin: 3px;
-            border: 2px solid rgb(66, 122, 10);
-            outline: none;
-            cursor: pointer;
-        }
+    .signup-form label {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+    }
 
-        input[type="radio"]:checked {
-            background-color: rgb(45, 135, 101);
-        }
+    .signup-form input, 
+    .signup-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: #202225;
+      color: white;
+    }
 
-        input[type="checkbox"] {
-            color: rgb(66, 122, 10);
-            margin: 3px;
-            border: 2px solid green;
-        }
+    .signup-form input::placeholder,
+    .signup-form textarea::placeholder {
+      color: #b9bbbe;
+    }
 
-        input[type="date"] {
-            margin: 3px;
-            border: 2px solid rgb(66, 122, 10);
-            border-radius: 5px;
-        }
+    .signup-form input[type="checkbox"], 
+    .signup-form input[type="radio"] {
+      width: 30px;
+      margin-right: 8px;
+    }
+    
+    .radio-container {
+        display: flex;     
+        gap: 10px;          
+        margin-top: 5px;
+    }
 
-        select {
-            margin: 3px;
-            border: 2px solid rgb(66, 122, 10);
-            border-radius: 5px;
-        }
+    .radio-container input[type="radio"] {
+        width: 13px;
+        height: 13px;
+        accent-color: #7289da;
+    }
 
-        textarea {
-            margin: 3px;
-            border: 2px solid rgb(66, 122, 10);
-            border-radius: 5px;
-            color: black;
-        }
 
-        label {
-            font-size: 18px;
-            font-weight: bold;
-        }
-        </style>
+    .checkbox-label{
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #b9bbbe;
+    }
 
+    .signup-form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      background-color: #7289da;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .signup-form button:hover {
+      background-color: #5b6eae;
+    }
+  </style>
 </head>
 <body>
-    <h1>Billing address</h1>
 
-    <form>
-            <label for="fname">First name<br></label>
-            <input type="text" id="fname" name="fname">
+  <form class="signup-form">
+    <h2>Discord 회원가입</h2>
 
-            <br>
+    <!-- input text -->
+    <label for="username">이메일</label>
+    <input type="text" id="username" name="username" required>
 
-            <label for="lname">Last name<br></label>
-            <input type="text" id="lname" name="lname">
+    <label for="username">아이디</label>
+    <input type="text" id="username" name="username" required>
 
-            <br>
-            
-            <label for="phonenumber">Phone Number <br></label>
-            <input type="text" id="pnum" name="pnum">
-    
-            <br>
-            
-            <label for="mbti">MBTI <br></label>
-            <input type="text" id="mbti" name="mbti">
-    
-            <br>
+    <label for="password">비밀번호</label>
+    <input type="text" id="password" name="password" required>
 
-            <br>
-            
-            <label for="uname">Username <br>@</label>
-            <input type="text" id="uname" name="uname">
-
-            <br>
-    
-            <label for="email">Email<br></label>
-            <input type="email" id="email" name="email" required>
-    
-            <br>
-    
-            <label for="password">Password<br></label>
-            <input type="password" id="password" name="password" required>
-    
-            <br>
+    <!-- input radio -->
+    <label>성별</label>
+    <div class="radio-container">
+    <input type="radio" id="male" name="gender" value="male" required>남성
+    <input type="radio" id="female" name="gender" value="female">여성
+    </div>
 
 
-        <br>
+    <label class="checkbox-label">
+    <input type="checkbox" id="terms" name="terms">(선택사항)Discord 소식, 도움말, 특별 할인을 이메일로 보내주세요.
+    </label>
 
-            <label for="Gender">Gender<br></label> 
-            male<input type="radio" name="Gender" value="male">
-            female<input type="radio" name="Gender" value="female">
+    <!-- input date -->
+    <label for="birthday">생년월일</label>
+    <input type="date" id="birthday" name="birthday" required>
 
-        <br>
+    <!-- textarea -->
+    <label for="feedback">건의사항</label>
+    <textarea id="feedback" name="feedback" rows="3"></textarea>
 
-            <label for="Consent">Consent to receive information<br></label> 
-            Agree<input type="checkbox" name="Consent" value="agree">
+    <button type="submit">계정 만들기</button>
+  </form>
 
-        <br>
-
-            <label for="Bdate">Birth Date<br></label>
-            <input type="date" name="Bdate" value="Bdate">
-        <br>
-
-            <label for="country">Country<br></label>
-            <select id="country" name="country">
-                <option value="">Choose...</option>
-                <option value="korea">South Korea</option>
-                <option value="usa">United States</option>
-                <option value="canada">Canada</option>
-            </select>
-        
-        <br>
-
-            <label for="address">Address (Optional)<br></label>
-            <textarea id="address" name="address" rows="2" placeholder="Address here..."></textarea>
-    </form>
-    
-    
 </body>
 </html>
