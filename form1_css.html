@@ -17,16 +17,18 @@
     }
 
     .signup-form {
-      background-color: #3e4047;
+      background-color: #393b42;
       padding: 30px;
+      padding-top: 10px;
       border-radius: 10px;
-      width: 400px;
+      width: 417.5px;
+      margin: 10px 0;
     }
 
     .signup-form h2 {
       text-align: center;
       margin-bottom: 20px;
-      color: #7289da;
+      color: #ffffff;
     }
 
     .signup-form label {
@@ -44,6 +46,7 @@
       border: none;
       background-color: #202225;
       color: white;
+      box-sizing: border-box;
     }
 
     .signup-form input::placeholder,
@@ -94,6 +97,13 @@
       color: #b9bbbe;
     }
 
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
     .signup-form button {
       width: 100%;
       padding: 10px;
@@ -115,7 +125,7 @@
 <body>
 
   <form class="signup-form">
-    <h2>Discord 회원가입</h2>
+    <h2>계정 만들기</h2>
 
     <label for="username">이메일</label>
     <input type="text" id="username" name="username" required>
@@ -123,8 +133,8 @@
     <label for="nickname">닉네임</label>
     <input type="text" id="nickname" name="nickname" required>
 
-    <label for="username">아이디</label>
-    <input type="text" id="username" name="username" required>
+    <label for="userid">아이디</label>
+    <input type="text" id="userid" name="userid" required>
 
     <label for="password">비밀번호</label>
     <input type="text" id="password" name="password" required>
