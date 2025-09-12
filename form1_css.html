@@ -56,6 +56,22 @@
       width: 30px;
       margin-right: 8px;
     }
+
+    .signup-form select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: none;
+      background-color: #202225;
+      color: white;
+      box-sizing: border-box;
+    }
+    .signup-form select:focus {
+      outline: none;
+      border: 1px solid #7289da;
+    }
+
     
     .radio-container {
         display: flex;     
@@ -122,6 +138,16 @@
     <label class="checkbox-label">
     <input type="checkbox" id="terms" name="terms">(선택사항)Discord 소식, 도움말, 특별 할인을 이메일로 보내주세요.
     </label>
+
+    <label for="country">국가</label>
+    <select id="country" name="country" required>
+      <option value="">-- 선택하세요 --</option>
+      <option value="kr">대한민국</option>
+      <option value="us">미국</option>
+      <option value="jp">일본</option>
+      <option value="cn">중국</option>
+      <option value="etc">기타</option>
+    </select>
 
     <!-- input date -->
     <label for="birthday">생년월일</label>
